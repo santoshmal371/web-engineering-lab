@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Layout Debug</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =====================================
+           PROBLEM 1: FLEX ITEMS OVERFLOW
+           ===================================== */
+
+        .cards {
+            display: flex;
+
+            /*
+            BROKEN:
+            flex-wrap was missing.
+
+            Because of this, all the cards
+            were forced to stay in one row
+            and could overflow the screen.
+            */
+
+            /* FIX:
+            flex-wrap allows the cards to move
+            to a new row when there isn't
+            enough horizontal space.
+            */
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+        }
+
+
+        .card {
+            flex: 1 1 250px;
+            min-width: 250px;
+
+            height: 150px;
+
+            background: #cccccc;
+
+            padding: 20px;
+        }
+
+
+        /* =====================================
+           PROBLEM 2: ABSOLUTE BADGE
+           ===================================== */
+
+        .product {
+
+            width: 300px;
+            height: 200px;
+
+            margin-top: 30px;
+
+            background: #dddddd;
+
+            /*
+            BROKEN:
+            The parent did not have
+            position: relative.
+
+            Therefore, the absolute badge
+            was positioned relative to another
+            containing element instead of
+            this product box.
+            */
+
+            /*
+            FIX:
+            position: relative makes this
+            product box the positioning reference
+            for the absolute badge.
+            */
+
+            position: relative;
+        }
+
+
+        .badge {
+
+            position: absolute;
+
+            top: 10px;
+            right: 10px;
+
+            background: #999999;
+
+            padding: 8px 15px;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <h1>Layout Debug</h1>
+
+
+    <!-- PROBLEM 1 -->
+
+    <h2>Problem 1 — Flexbox Overflow</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            Card 1
+        </div>
+
+        <div class="card">
+            Card 2
+        </div>
+
+        <div class="card">
+            Card 3
+        </div>
+
+        <div class="card">
+            Card 4
+        </div>
+
+    </div>
+
+
+    <!-- PROBLEM 2 -->
+
+    <h2>Problem 2 — Absolute Badge</h2>
+
+    <div class="product">
+
+        Product Box
+
+        <span class="badge">
+            NEW
+        </span>
+
+    </div>
+
+
+</body>
+</html>
